@@ -439,6 +439,20 @@ public class MedicalRecordSystem {
             System.out.println(visit.toString());
         }
     }
+    // Mostrar empleados por rol KRB
+    public void showEmployeesByRole(Employee.Role role) {
+        System.out.println("Empleados con rol " + role + ":");
+        boolean found = false;
+        for (Employee e : registeredEmployees.values()) {
+            if (e.getRole() == role) {
+                System.out.println(e.toString());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No hay empleados con ese rol.");
+        }
+    }
 
     // El metodo principal del file.
     public static void main(String[] args) {
