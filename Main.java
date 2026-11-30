@@ -7,7 +7,7 @@ public class Main {
     public static void main(String[] args) {
         MedicalRecordSystem system = new MedicalRecordSystem();
         Scanner scanner = new Scanner(System.in);
-
+        SampleData.load(system);
         boolean running = true;
         while (running) {
             System.out.println("\n=== Sistema de Consultas Medicas ===");
@@ -26,7 +26,7 @@ public class Main {
                     secretaryMenu(system, scanner);
                     break;
                 case "2":
-                    System.out.println("Menu de doctor (pendiente)");
+                    doctorMenu(system, scanner);
                     break;
                 case "3":
                     System.out.println("Menu de enfermera (pendiente)");
@@ -135,7 +135,7 @@ public static void secretaryMenu(MedicalRecordSystem system, Scanner scanner) {
                     system.removeEmployee(id);
                     break;
                 }
-                                case "4": {
+                case "4": {
                     System.out.print("Id de la cita: ");
                     String appointmentId = scanner.nextLine();
                     System.out.print("Id del paciente: ");
@@ -223,4 +223,76 @@ public static void secretaryMenu(MedicalRecordSystem system, Scanner scanner) {
             }
         }
     }
-}
+    //Todo esto es para el menu de doctor KRB
+    public static void doctorMenu(MedicalRecordSystem system, Scanner scanner) {
+        // Identificar al doctor
+        System.out.print("Ingrese su Id de doctor: ");
+        String doctorId = scanner.nextLine();
+        Employee doctor = system.findEmployeeById(doctorId);
+
+        if (doctor == null || doctor.getRole() != Employee.Role.DOCTOR) {
+            System.out.println("Id invalido: no es un doctor registrado.");
+            return;
+        }
+
+        boolean back = false;
+        while (!back) {
+            System.out.println("\n--- Menu de Doctor: " + doctor.getName() + " ---");
+            System.out.println("Estado: " + (doctor.isAvailable() ? "Disponible" : "En consulta"));
+            System.out.println("1. Atender siguiente paciente de la fila");
+            System.out.println("2. Registrar visita medica");
+            System.out.println("3. Atender siguiente urgencia");
+            System.out.println("4. Ver historial de un paciente");
+            System.out.println("5. Ver fila de espera");
+            System.out.println("6. Ver urgencias");
+            System.out.println("7. Ver visitas recientes");
+            System.out.println("8. Ver citas de hoy");
+            System.out.println("0. Volver");
+            System.out.print("Escoja una opcion: ");
+
+            String option = scanner.nextLine();
+
+            switch (option) {
+                case "1":
+                    system.assignPatientToDoctor(doctorId);
+                    break;
+                case "2": {
+                    System.out.print("Id del paciente atendido: ");
+                    String patientId = scanner.nextLine();
+                    System.out.print("Diagnostico: ");
+                    String diagnosis = scanner.nextLine();
+                    System.out.print("Notas: ");
+                    String notes = scanner.nextLine();
+                    system.registerMedicalVisit(doctorId, patientId, diagnosis, notes);
+                    break;
+                }
+                case "3":
+                    system.attendNextEmergencyPatient();
+                    break;
+                case "4": {
+                    System.out.print("Id del paciente: ");
+                    String patientId = scanner.nextLine();
+                    system.showPatientMedicalHistory(patientId);
+                    break;
+                }
+                case "5":
+                    system.showWaitingPatients();
+                    break;
+                case "6":
+                    system.showEmergencyPatients();
+                    break;
+                case "7":
+                    system.showRecentVisits();
+                    break;
+                case "8":
+                    system.showTodaysAppointments();
+                    break;
+                case "0":
+                    back = true;
+                    break;
+                default:
+                    System.out.println("Opcion invalida");
+            }
+        }
+    }
+    }
