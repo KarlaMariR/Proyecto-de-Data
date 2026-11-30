@@ -29,7 +29,7 @@ public class Main {
                     doctorMenu(system, scanner);
                     break;
                 case "3":
-                    System.out.println("Menu de enfermera (pendiente)");
+                    nurseMenu(system, scanner);
                     break;
                 case "4":
                     System.out.println("Menu de paciente (pendiente)");
@@ -286,6 +286,76 @@ public static void secretaryMenu(MedicalRecordSystem system, Scanner scanner) {
                     break;
                 case "8":
                     system.showTodaysAppointments();
+                    break;
+                case "0":
+                    back = true;
+                    break;
+                default:
+                    System.out.println("Opcion invalida");
+            }
+        }
+    }
+    //Todo esto es para el menu de enfermera KRB
+        public static void nurseMenu(MedicalRecordSystem system, Scanner scanner) {
+        // Identificar a la enfermera
+        System.out.print("Ingrese su Id de enfermera: ");
+        String nurseId = scanner.nextLine();
+        Employee nurse = system.findEmployeeById(nurseId);
+
+        if (nurse == null || nurse.getRole() != Employee.Role.NURSE) {
+            System.out.println("Id invalido: no es una enfermera registrada.");
+            return;
+        }
+
+        boolean back = false;
+        while (!back) {
+            System.out.println("\n--- Menu de Enfermera: " + nurse.getName() + " ---");
+            System.out.println("1. Ver fila de espera");
+            System.out.println("2. Ver urgencias");
+            System.out.println("3. Clasificar urgencia (asignar prioridad)");
+            System.out.println("4. Ver medicos disponibles");
+            System.out.println("5. Ver citas de hoy");
+            System.out.println("6. Ver historial de un paciente");
+            System.out.println("7. Ver todos los pacientes");
+            System.out.println("0. Volver");
+            System.out.print("Escoja una opcion: ");
+
+            String option = scanner.nextLine();
+
+            switch (option) {
+                case "1":
+                    system.showWaitingPatients();
+                    break;
+                case "2":
+                    system.showEmergencyPatients();
+                    break;
+                case "3": {
+                    System.out.print("Id del paciente de urgencia: ");
+                    String patientId = scanner.nextLine();
+                    System.out.print("Prioridad (1 = mas urgente, 3 = menos urgente): ");
+                    String priorityText = scanner.nextLine();
+                    try {
+                        int priority = Integer.parseInt(priorityText);
+                        system.addEmergencyPatient(patientId, priority);
+                    } catch (NumberFormatException e) {
+                        System.out.println("La prioridad tiene que ser un numero.");
+                    }
+                    break;
+                }
+                case "4":
+                    system.showAvailableDoctors();
+                    break;
+                case "5":
+                    system.showTodaysAppointments();
+                    break;
+                case "6": {
+                    System.out.print("Id del paciente: ");
+                    String patientId = scanner.nextLine();
+                    system.showPatientMedicalHistory(patientId);
+                    break;
+                }
+                case "7":
+                    system.showAllPatients();
                     break;
                 case "0":
                     back = true;
