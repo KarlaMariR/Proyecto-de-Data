@@ -32,7 +32,7 @@ public class Main {
                     nurseMenu(system, scanner);
                     break;
                 case "4":
-                    System.out.println("Menu de paciente (pendiente)");
+                    patientMenu(system, scanner);
                     break;
                 case "0":
                     running = false;
@@ -356,6 +356,71 @@ public static void secretaryMenu(MedicalRecordSystem system, Scanner scanner) {
                 }
                 case "7":
                     system.showAllPatients();
+                    break;
+                case "0":
+                    back = true;
+                    break;
+                default:
+                    System.out.println("Opcion invalida");
+            }
+        }
+    }
+
+     //Todo esto es para el menu de paciente KRB
+    public static void patientMenu(MedicalRecordSystem system, Scanner scanner) {
+        // Identificar al paciente
+        System.out.print("Ingrese su Id de paciente: ");
+        String patientId = scanner.nextLine();
+        Patient patient = system.findPatientById(patientId);
+
+        if (patient == null) {
+            System.out.println("Id invalido: no es un paciente registrado.");
+            return;
+        }
+
+        boolean back = false;
+        while (!back) {
+            System.out.println("\n--- Menu de Paciente: " + patient.getName() + " ---");
+            System.out.println("1. Ver mi historial medico");
+            System.out.println("2. Ver mis citas");
+            System.out.println("3. Llegue: ponerme en la fila de espera");
+            System.out.println("4. Buscar medico por especialidad");
+            System.out.println("5. Ver medicos disponibles");
+            System.out.println("0. Volver");
+            System.out.print("Escoja una opcion: ");
+
+            String option = scanner.nextLine();
+
+            switch (option) {
+                case "1":
+                    system.showPatientMedicalHistory(patientId);
+                    break;
+                case "2":
+                    system.showPatientAppointments(patientId);
+                    break;
+                case "3":
+                    system.addToWaitingQueue(patientId);
+                    break;
+                case "4": {
+                    System.out.println("Especialidad: 1. General  2. Pediatrico  3. Neurooftalmologo  4. Retinologo");
+                    System.out.print("Escoja la especialidad: ");
+                    String specOption = scanner.nextLine();
+
+                    if (specOption.equals("1")) {
+                        system.findDoctorsBySpecialty(Employee.MedicalSpecialty.GENERAL);
+                    } else if (specOption.equals("2")) {
+                        system.findDoctorsBySpecialty(Employee.MedicalSpecialty.PEDIATRIC);
+                    } else if (specOption.equals("3")) {
+                        system.findDoctorsBySpecialty(Employee.MedicalSpecialty.NEURO_OPHTHALMOLOGIST);
+                    } else if (specOption.equals("4")) {
+                        system.findDoctorsBySpecialty(Employee.MedicalSpecialty.RETINOLOGIST);
+                    } else {
+                        System.out.println("Especialidad invalida");
+                    }
+                    break;
+                }
+                case "5":
+                    system.showAvailableDoctors();
                     break;
                 case "0":
                     back = true;

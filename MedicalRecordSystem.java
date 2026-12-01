@@ -453,6 +453,21 @@ public class MedicalRecordSystem {
             System.out.println("No hay empleados con ese rol.");
         }
     }
+    
+    // Mostrar las citas de un paciente KRB
+    public void showPatientAppointments(String patientId) {
+        System.out.println("Citas del paciente " + patientId + ":");
+        boolean found = false;
+        for (Appointment a : appointments) {
+            if (a.getPatient().getId().equals(patientId)) {
+                System.out.println(a.toString());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No tiene citas registradas.");
+        }
+    }
 
     // El metodo principal del file.
     public static void main(String[] args) {
